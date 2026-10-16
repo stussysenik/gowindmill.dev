@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Combination from '../components/Combination.astro';
+import LayerSlideshow from '../components/LayerSlideshow.astro';
+import SarahJourney from '../components/SarahJourney.astro';
+import QuotesGrid from '../components/QuotesGrid.astro';
+---
+
+<BaseLayout
+  title="Windmill — AI Performance Reviews"
+  description="Windmill automates performance reviews with AI. Fair, fast, and actionable insights for your team."
+>
+  <main class="min-h-screen flex flex-col">
+    <Combination
+      title="Built for modern teams"
+      description="Windmill combines AI-powered insights with human context to deliver fair, fast performance reviews."
+    />
+    <LayerSlideshow />
+    <SarahJourney />
+    <QuotesGrid />
+  </main>
+</BaseLayout>

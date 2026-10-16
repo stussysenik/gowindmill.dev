@@ -1,0 +1,35 @@
+---
+interface Slide {
+  label: string;
+  description: string;
+  image: string;
+}
+
+const slides: Slide[] = [
+  {
+    label: 'Review',
+    description: 'AI drafts reviews calibrated to your team.',
+    image: 'https://gowindmill-images.com/cdn-cgi/image/fit=cover,width=640,height=320,dpi=1,format=webp/https://windmill-storage-prod.s3.us-east-1.amazonaws.com/marketing/hero-layer-people.png',
+  },
+  {
+    label: 'Calibration',
+    description: 'Compare across teams, levels, and tenure.',
+    image: 'https://gowindmill-images.com/cdn-cgi/image/fit=cover,width=640,height=320,dpi=1,format=webp/https://windmill-storage-prod.s3.us-east-1.amazonaws.com/marketing/hero-layer-people.png',
+  },
+  {
+    label: 'Action',
+    description: 'Turn feedback into growth plans automatically.',
+    image: 'https://gowindmill-images.com/cdn-cgi/image/fit=cover,width=640,height=320,dpi=1,format=webp/https://windmill-storage-prod.s3.us-east-1.amazonaws.com/marketing/hero-layer-people.png',
+  },
+];
+---
+
+<section class="mx-auto w-full max-w-[600px] aspect-[1472/1672] rounded-[48px] overflow-hidden relative" data-slideshow-interval="5000">
+  {slides.map((s) => (
+    <article class="absolute inset-0 bg-background flex flex-col items-center justify-center p-8 text-center opacity-0 transition-opacity duration-1000">
+      <h3 class="mb-2 text-lg font-semibold text-secondary">{s.label}</h3>
+      <p class="mb-6 text-sm text-secondary/70 max-w-xs">{s.description}</p>
+      <img src={s.image} alt={s.label} class="w-full h-auto rounded-xl" />
+    </article>
+  ))}
+</section>

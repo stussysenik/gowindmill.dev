@@ -1,0 +1,31 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Built for modern teams',
+  description = 'Windmill combines AI-powered insights with human context to deliver fair, fast performance reviews.',
+} = Astro.props;
+---
+
+<section class="mx-auto flex max-w-5xl flex-col items-center gap-4 px-6 py-20 text-center relative">
+  <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
+  <p class="max-w-2xl text-base text-secondary/70">{description}</p>
+  <p class="mt-4 text-sm font-semibold text-primary uppercase tracking-wider">First 10 users free</p>
+  <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+    <a
+      href="/start"
+      class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-br from-primary to-secondary text-white font-semibold shadow-lg hover:shadow-xl transition-all"
+    >
+      AI demo
+    </a>
+    <a
+      href="/contact"
+      class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl border border-surface bg-background text-secondary font-semibold hover:bg-primary/5 transition-all"
+    >
+      Book a demo
+    </a>
+  </div>
+</section>

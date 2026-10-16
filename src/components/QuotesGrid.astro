@@ -1,0 +1,78 @@
+---
+interface Quote {
+  text: string;
+  author: string;
+  role: string;
+  color: string;
+  rotate?: number;
+}
+
+const quotes: Quote[] = [
+  {
+    text: "Windmill cut our review cycle in half without losing the human touch.",
+    author: "Maya Chen",
+    role: "Engineering Manager",
+    color: "bg-primary/10",
+    rotate: -1,
+  },
+  {
+    text: "Finally, performance feedback that feels fair and calibrated across teams.",
+    author: "David Park",
+    role: "Head of People",
+    color: "bg-secondary/10",
+    rotate: 2,
+  },
+  {
+    text: "AI drafts that actually sound like our managers wrote them.",
+    author: "Sarah Kim",
+    role: "VP of Engineering",
+    color: "bg-success/10",
+    rotate: -3,
+  },
+  {
+    text: "Calibration across levels used to take weeks. Now it's instant.",
+    author: "Jordan Lee",
+    role: "Director of Product",
+    color: "bg-primary/10",
+    rotate: 1,
+  },
+  {
+    text: "The best part? Employees actually engage with their reviews.",
+    author: "Rachel Gomez",
+    role: "HR Business Partner",
+    color: "bg-surface",
+    rotate: -2,
+  },
+  {
+    text: "Windmill turned our review process from a chore into a growth tool.",
+    author: "Alex Rivera",
+    role: "CTO",
+    color: "bg-secondary/10",
+    rotate: 3,
+  },
+];
+---
+
+<section class="mx-auto w-full max-w-7xl px-6 py-24 relative overflow-hidden">
+  <h2 class="mb-12 text-center text-3xl font-bold tracking-tight sm:text-4xl">
+    Real feedback from real users
+  </h2>
+  <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+    {quotes.map((q) => (
+      <article
+        class={`quote-card relative p-6 rounded-2xl border border-white/50 ${q.color} shadow-sm transition-transform hover:scale-105 ${q.rotate ? `rotate-[${q.rotate}deg]` : ''}`}
+      >
+        <p class="mb-4 text-lg font-medium text-secondary">{q.text}</p>
+        <div class="flex items-center gap-3">
+          <div class="h-8 w-8 rounded-full bg-background flex items-center justify-center text-xs font-bold text-primary">
+            {q.author.split(' ').map((n) => n[0]).join('')}
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-secondary">{q.author}</p>
+            <p class="text-xs text-secondary/60">{q.role}</p>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

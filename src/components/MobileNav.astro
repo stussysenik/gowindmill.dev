@@ -1,0 +1,39 @@
+---
+interface Props {
+  open?: boolean;
+}
+
+const { open = false } = Astro.props;
+---
+
+<div
+  id="mobile-nav"
+  class:list={[
+    'fixed inset-x-0 top-[57px] z-40 flex flex-col gap-2 border-b border-surface bg-background p-4 shadow-lg transition-all duration-200 lg:hidden',
+    !open && 'pointer-events-none opacity-0',
+  ]}
+  aria-hidden={!open}
+>
+  <a href="/features/" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-surface">
+    Features
+  </a>
+  <a href="/pricing/" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-surface">
+    Pricing
+  </a>
+  <a href="/resources/" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-surface">
+    Resources
+  </a>
+  <a href="/science/" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-surface">
+    Science
+  </a>
+  <hr class="my-2 border-surface" />
+  <a href="/contact/" class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-surface">
+    Contact
+  </a>
+  <a
+    href="/start/"
+    class="rounded-lg bg-primary px-3 py-2 text-center text-sm font-semibold text-white"
+  >
+    Getting Started
+  </a>
+</div>

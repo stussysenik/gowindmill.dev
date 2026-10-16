@@ -1,0 +1,47 @@
+---
+interface Step {
+  title: string;
+  detail: string;
+  image: string;
+  number: number;
+}
+
+const steps: Step[] = [
+  {
+    number: 1,
+    title: 'Signal collection',
+    detail: 'Gathers feedback from peers, managers, and self-assessments.',
+    image: 'https://gowindmill-images.com/cdn-cgi/image/fit=cover,width=640,height=320,dpi=1,format=webp/https://windmill-storage-prod.s3.us-east-1.amazonaws.com/marketing/sarahs-journey/sarah-journey-7.png',
+  },
+  {
+    number: 2,
+    title: 'AI synthesis',
+    detail: 'Calibrates language for fairness and clarity.',
+    image: 'https://gowindmill-images.com/cdn-cgi/image/fit=cover,width=640,height=320,dpi=1,format=webp/https://windmill-storage-prod.s3.us-east-1.amazonaws.com/marketing/sarahs-journey/sarah-journey-7.png',
+  },
+  {
+    number: 3,
+    title: 'Human review',
+    detail: 'Managers approve, edit, and deliver.',
+    image: 'https://gowindmill-images.com/cdn-cgi/image/fit=cover,width=640,height=320,dpi=1,format=webp/https://windmill-storage-prod.s3.us-east-1.amazonaws.com/marketing/sarahs-journey/sarah-journey-7.png',
+  },
+];
+---
+
+<section class="mx-auto w-full max-w-5xl px-6 py-20 relative" data-slideshow-interval="10000">
+  <h2 class="mb-10 text-center text-3xl font-bold tracking-tight sm:text-4xl">
+    Meet Sarah. Here's her journey with Windmill.
+  </h2>
+  <div class="grid gap-8 sm:grid-cols-3">
+    {steps.map((s) => (
+      <article class="flex flex-col items-center gap-4 text-center">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
+          {s.number}
+        </span>
+        <h3 class="text-base font-semibold text-secondary">{s.title}</h3>
+        <p class="text-sm text-secondary/70 max-w-xs">{s.detail}</p>
+        <img src={s.image} alt={s.title} class="mt-4 w-full max-w-xs h-auto rounded-2xl shadow-sm" />
+      </article>
+    ))}
+  </div>
+</section>

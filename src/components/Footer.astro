@@ -1,0 +1,50 @@
+---
+const columns = [
+  {
+    title: 'Product',
+    links: [
+      { label: 'Features', href: '/features/' },
+      { label: 'Pricing', href: '/pricing/' },
+      { label: 'Integrations', href: '/integrations/' },
+      { label: 'Science', href: '/science/' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', href: '/about-us/' },
+      { label: 'Mission', href: '/mission/' },
+      { label: 'Blog', href: '/blog/' },
+      { label: 'Customers', href: '/customers/' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Privacy', href: '/legal/privacy/' },
+      { label: 'Terms', href: '/legal/terms/' },
+    ],
+  },
+];
+---
+
+<footer class="border-t border-surface bg-background px-6 py-12">
+  <div class="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:justify-between">
+    <div class="flex flex-col gap-2">
+      <span class="text-lg font-bold">Windmill</span>
+      <p class="text-sm text-secondary/60">AI-powered performance reviews.</p>
+    </div>
+    <div class="flex flex-wrap gap-10">
+      {columns.map((col) => (
+        <div class="flex flex-col gap-2">
+          <span class="text-sm font-semibold">{col.title}</span>
+          {col.links.map((link) => (
+            <a href={link.href} class="text-sm text-secondary/70 hover:text-primary">
+              {link.label}
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</footer>
